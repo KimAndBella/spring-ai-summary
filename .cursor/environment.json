@@ -1,0 +1,11 @@
+{
+  "name": "spring-ai-summary",
+  "install": "[ ! -d '/agent/repos/spring-ai-summary' ] || cd '/agent/repos/spring-ai-summary' || exit $?\nif ! command -v mvn >/dev/null 2>&1; then\n  sudo apt-get update -qq\n  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq maven\nfi\nmvn -B -pl spring-ai-mcp/mcp-server-weather -am package -DskipTests",
+  "start": "[ ! -d '/agent/repos/spring-ai-summary' ] || cd '/agent/repos/spring-ai-summary' || exit $?\nif curl -sf -m 2 'http://127.0.0.1:8081/actuator/health' >/dev/null 2>&1; then\n  echo 'mcp-server-weather already healthy on :8081'\n  exit 0\nfi\ncd spring-ai-mcp/mcp-server-weather\nexec mvn -B spring-boot:run",
+  "ports": [
+    {
+      "name": "mcp-weather",
+      "port": 8081
+    }
+  ]
+}
